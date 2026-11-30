@@ -1095,6 +1095,8 @@
       if (isInstalling) return;
 
       isInstalling = true;
+      // نبدأ التحميل فوراً داخل نقرة المستخدم، حتى لا يحجبه المتصفح على الهاتف
+      triggerActualDownloadOrOpen();
       let progress = 0;
 
       const installBtn = document.getElementById("installBtn");
@@ -1124,7 +1126,6 @@
           installBtn.classList.add("ready-open");
           installBtn.textContent = "فتح / تحميل الملف";
 
-          triggerActualDownloadOrOpen();
           bumpInstallCount();
 
           const autoOpen = document.getElementById("autoOpenToggle").checked;
